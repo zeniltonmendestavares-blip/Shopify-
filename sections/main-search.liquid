@@ -1,0 +1,62 @@
+<section class="section">
+  <div class="container">
+    <div class="page-header" style="padding-top: 0;">
+      <h1>{{ 'search.general.title' | t }}</h1>
+    </div>
+
+    <form class="search-form" action="{{ routes.search_url }}" method="get" role="search">
+      <label class="visually-hidden" for="SearchInput">{{ 'search.general.placeholder' | t }}</label>
+      <input
+        class="input"
+        id="SearchInput"
+        type="search"
+        name="q"
+        value="{{ search.terms | escape }}"
+        placeholder="{{ 'search.general.placeholder' | t }}"
+        autocomplete="off"
+      >
+      <input type="hidden" name="options[prefix]" value="last">
+      <button type="submit" class="btn">{{ 'search.general.submit' | t }}</button>
+    </form>
+
+    {%- if search.performed -%}
+      {%- if search.results_count == 0 -%}
+        <div class="empty-state">
+          <h2>{{ 'search.general.no_results' | t: terms: search.terms }}</h2>
+          <p>{{ 'search.general.no_results_hint' | t }}</p>
+          <a class="btn" href="{{ routes.all_products_collection_url }}">{{ 'collections.general.all_products' | t }}</a>
+        </div>
+      {%- else -%}
+        <p class="search__summary">{{ 'search.general.results_with_count' | t: count: search.results_count, terms: search.terms }}</p>
+
+        {%- paginate search.results by 12 -%}
+          <div class="product-grid">
+            {%- for item in search.results -%}
+              {%- if item.object_type == 'product' -%}
+                {% render 'product-card', product: item %}
+              {%- else -%}
+                <a class="search-result" href="{{ item.url }}">
+                  <span class="search-result__type">
+                    {%- if item.object_type == 'article' -%}Artigo{%- else -%}Página{%- endif -%}
+                  </span>
+                  <h2 class="search-result__title">{{ item.title }}</h2>
+                  {%- if item.content != blank -%}
+                    <p class="search-result__excerpt">{{ item.content | strip_html | truncatewords: 18 }}</p>
+                  {%- endif -%}
+                </a>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+          {% render 'pagination', paginate: paginate %}
+        {%- endpaginate -%}
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Pesquisa",
+  "settings": []
+}
+{% endschema %}

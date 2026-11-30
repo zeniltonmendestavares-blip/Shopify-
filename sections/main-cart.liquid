@@ -1,0 +1,156 @@
+<section class="cart js-cart-root">
+  <div class="container">
+    <h1 class="cart__title">{{ 'cart.general.title' | t }}</h1>
+
+    {%- if cart.item_count > 0 -%}
+      <form action="{{ routes.cart_url }}" method="post" class="cart__layout" novalidate>
+        <div class="cart__items">
+          {%- for item in cart.items -%}
+            <div class="cart-item" data-line="{{ forloop.index }}">
+              <a class="cart-item__media" href="{{ item.url }}" tabindex="-1" aria-hidden="true">
+                {%- if item.image -%}
+                  <img
+                    src="{{ item.image | image_url: width: 200 }}"
+                    alt="{{ item.image.alt | default: item.product.title | escape }}"
+                    width="{{ item.image.width }}"
+                    height="{{ item.image.height }}"
+                    loading="lazy"
+                  >
+                {%- else -%}
+                  {{ 'product-1' | placeholder_svg_tag: 'card__placeholder' }}
+                {%- endif -%}
+              </a>
+
+              <div class="cart-item__info">
+                <a class="cart-item__title" href="{{ item.url }}">{{ item.product.title }}</a>
+
+                {%- unless item.product.has_only_default_variant -%}
+                  <p class="cart-item__variant">{{ item.variant.title }}</p>
+                {%- endunless -%}
+
+                {%- if item.selling_plan_allocation -%}
+                  <p class="cart-item__variant">{{ item.selling_plan_allocation.selling_plan.name }}</p>
+                {%- endif -%}
+
+                {%- if item.properties.size > 0 -%}
+                  <dl class="cart-item__properties">
+                    {%- for property in item.properties -%}
+                      {%- assign property_first_char = property.first | slice: 0 -%}
+                      {%- if property.last != blank and property_first_char != '_' -%}
+                        <dt style="display: inline;">{{ property.first }}:</dt>
+                        <dd style="display: inline; margin: 0;">
+                          {%- if property.last contains '/uploads/' -%}
+                            <a href="{{ property.last }}">Ver ficheiro</a>
+                          {%- else -%}
+                            {{ property.last }}
+                          {%- endif -%}
+                        </dd>
+                      {%- endif -%}
+                    {%- endfor -%}
+                  </dl>
+                {%- endif -%}
+
+                <p class="cart-item__unit">
+                  {%- if item.original_price != item.final_price -%}
+                    <s>{{ item.original_price | money }}</s>
+                  {%- endif -%}
+                  {{ item.final_price | money }}
+                  {%- if item.unit_price_measurement -%}
+                    <span>
+                      ({{ item.unit_price | money }} / {% if item.unit_price_measurement.reference_value != 1 %}{{ item.unit_price_measurement.reference_value }}{% endif %}{{ item.unit_price_measurement.reference_unit }})
+                    </span>
+                  {%- endif -%}
+                </p>
+
+                <div class="cart-item__actions">
+                  <div class="quantity">
+                    <button type="button" class="quantity__btn" data-qty-minus aria-label="Diminuir quantidade">
+                      {% render 'icon', name: 'minus' %}
+                    </button>
+                    <input
+                      class="quantity__input"
+                      type="number"
+                      name="updates[]"
+                      value="{{ item.quantity }}"
+                      min="0"
+                      inputmode="numeric"
+                      data-qty-input
+                      data-cart-qty
+                      data-line="{{ forloop.index }}"
+                      aria-label="Quantidade de {{ item.product.title | escape }}"
+                    >
+                    <button type="button" class="quantity__btn" data-qty-plus aria-label="Aumentar quantidade">
+                      {% render 'icon', name: 'plus' %}
+                    </button>
+                  </div>
+
+                  <button type="button" class="cart-item__remove" data-cart-remove data-line="{{ forloop.index }}">
+                    {{ 'cart.general.remove' | t }}
+                  </button>
+                </div>
+              </div>
+
+              <div class="cart-item__total">
+                {{ item.final_line_price | money }}
+              </div>
+            </div>
+          {%- endfor -%}
+
+          <noscript>
+            <p style="margin-top: 1rem;">
+              <button type="submit" name="update" class="btn btn--secondary">{{ 'cart.general.update' | t }}</button>
+            </p>
+          </noscript>
+        </div>
+
+        <aside class="cart__summary">
+          <div class="cart__row">
+            <span>{{ 'cart.general.subtotal' | t }}</span>
+            <span>{{ cart.items_subtotal_price | money }}</span>
+          </div>
+
+          {%- if cart.cart_level_discount_applications.size > 0 -%}
+            {%- for discount in cart.cart_level_discount_applications -%}
+              <p class="cart__discount">
+                {{ discount.title }}: −{{ discount.total_allocated_amount | money }}
+              </p>
+            {%- endfor -%}
+          {%- endif -%}
+
+          <p class="cart__note">{{ section.settings.shipping_notice }}</p>
+
+          <div class="cart__actions">
+            <button type="submit" name="checkout" class="btn btn--full">
+              {{ 'cart.general.checkout' | t }}
+            </button>
+            <a class="btn btn--full btn--secondary" href="{{ routes.all_products_collection_url }}">
+              {{ 'general.continue_shopping' | t }}
+            </a>
+          </div>
+
+          <p class="cart__taxes">{{ 'cart.general.taxes_note' | t }}</p>
+        </aside>
+      </form>
+    {%- else -%}
+      <div class="empty-state cart__empty">
+        <h2>{{ 'cart.general.empty' | t }}</h2>
+        <p>{{ 'cart.general.empty_hint' | t }}</p>
+        <a class="btn" href="{{ routes.all_products_collection_url }}">{{ 'collections.general.all_products' | t }}</a>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Carrinho",
+  "settings": [
+    {
+      "type": "text",
+      "id": "shipping_notice",
+      "label": "Aviso de envio",
+      "default": "O custo de envio é calculado no checkout, depois de indicares o endereço."
+    }
+  ]
+}
+{% endschema %}

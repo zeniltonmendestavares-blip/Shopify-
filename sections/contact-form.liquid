@@ -1,0 +1,154 @@
+{%- liquid
+  assign returns_page = pages['envios-e-devolucoes']
+-%}
+<section class="section">
+  <div class="container">
+    <div class="page-header" style="padding-top: 0;">
+      <nav class="breadcrumbs" aria-label="Caminho">
+        <a href="{{ routes.root_url }}">{{ 'general.home' | t }}</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{{ page.title | default: section.settings.heading }}</span>
+      </nav>
+      <h1>{{ page.title | default: section.settings.heading }}</h1>
+      {%- if section.settings.text != blank -%}
+        <p class="collection__description">{{ section.settings.text }}</p>
+      {%- endif -%}
+    </div>
+
+    <div class="contact__layout">
+      <div>
+        {%- form 'contact', class: 'contact-form' -%}
+          {%- if form.posted_successfully? -%}
+            <p class="form-success" role="status">{{ 'contact.form.success' | t }}</p>
+          {%- endif -%}
+
+          {%- if form.errors -%}
+            <div class="form-errors" role="alert">
+              <p style="margin: 0 0 0.4rem;">{{ 'contact.form.error' | t }}</p>
+              {{ form.errors | default_errors }}
+            </div>
+          {%- endif -%}
+
+          <div class="form-field">
+            <label class="form-label" for="ContactName">Nome</label>
+            <input
+              class="input"
+              id="ContactName"
+              type="text"
+              name="contact[name]"
+              value="{% if form.name %}{{ form.name }}{% elsif customer %}{{ customer.name }}{% endif %}"
+              autocomplete="name"
+              required
+            >
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="ContactEmail">Email</label>
+            <input
+              class="input"
+              id="ContactEmail"
+              type="email"
+              name="contact[email]"
+              value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}"
+              autocomplete="email"
+              required
+            >
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="ContactPhone">Telefone <span class="text-muted">(opcional)</span></label>
+            <input
+              class="input"
+              id="ContactPhone"
+              type="tel"
+              name="contact[phone]"
+              value="{{ form.phone }}"
+              autocomplete="tel"
+            >
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="ContactMessage">Mensagem</label>
+            <textarea
+              class="textarea"
+              id="ContactMessage"
+              name="contact[body]"
+              rows="6"
+              required
+            >{{ form.body }}</textarea>
+          </div>
+
+          <button type="submit" class="btn">{{ section.settings.button_label }}</button>
+        {%- endform -%}
+      </div>
+
+      <aside class="contact-card">
+        <h2>{{ section.settings.side_heading }}</h2>
+        <p class="text-muted" style="font-size: 0.9rem;">{{ section.settings.side_text }}</p>
+
+        <div class="contact-list">
+          {%- if settings.support_email != blank -%}
+            <a href="mailto:{{ settings.support_email }}">
+              {% render 'icon', name: 'mail' %}
+              {{ settings.support_email }}
+            </a>
+          {%- endif -%}
+          <span>
+            {% render 'icon', name: 'clock' %}
+            Resposta habitual em 1 a 2 dias úteis.
+          </span>
+          {%- if returns_page != blank -%}
+            <a href="{{ returns_page.url }}">
+              {% render 'icon', name: 'returns' %}
+              Envios e devoluções
+            </a>
+          {%- endif -%}
+        </div>
+
+        {%- if page.content != blank -%}
+          <div class="page-content" style="margin-top: 1.25rem; font-size: 0.9rem;">
+            {{ page.content }}
+          </div>
+        {%- endif -%}
+      </aside>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Formulário de contacto",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Título (usado se a página não tiver título)",
+      "default": "Contacto"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Texto de introdução",
+      "default": "Escreve-nos com a tua dúvida. Respondemos o mais breve possível."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Texto do botão",
+      "default": "Enviar mensagem"
+    },
+    {
+      "type": "text",
+      "id": "side_heading",
+      "label": "Título da coluna lateral",
+      "default": "Apoio ao cliente"
+    },
+    {
+      "type": "textarea",
+      "id": "side_text",
+      "label": "Texto da coluna lateral",
+      "default": "Antes de escreveres, consulta as páginas de envios, devoluções e privacidade: muitas respostas estão lá."
+    }
+  ]
+}
+{% endschema %}
