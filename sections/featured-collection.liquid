@@ -1,0 +1,116 @@
+{%- liquid
+  assign collection = section.settings.collection
+  assign products = collection.products
+  assign limit = section.settings.products_to_show
+-%}
+<section class="section{% if section.settings.surface %} section--surface{% endif %}">
+  <div class="container">
+    <div class="section__header">
+      <div>
+        {%- if section.settings.eyebrow != blank -%}
+          <span class="eyebrow">{{ section.settings.eyebrow }}</span>
+        {%- endif -%}
+        <h2 class="section__title">{{ section.settings.heading }}</h2>
+        {%- if section.settings.text != blank -%}
+          <p class="section__subtitle">{{ section.settings.text }}</p>
+        {%- endif -%}
+      </div>
+      {%- if collection != blank and section.settings.show_link -%}
+        <a class="link-arrow" href="{{ collection.url }}">
+          {{ section.settings.link_label }}
+          {% render 'icon', name: 'arrow-right' %}
+        </a>
+      {%- endif -%}
+    </div>
+
+    {%- if collection != blank and products.size > 0 -%}
+      <div class="product-grid">
+        {%- for product in products limit: limit -%}
+          {% render 'product-card', product: product %}
+        {%- endfor -%}
+      </div>
+    {%- else -%}
+      <div class="product-grid">
+        {%- for i in (1..4) -%}
+          <article class="card">
+            <div class="card__media">
+              {{ 'product-1' | placeholder_svg_tag: 'card__placeholder' }}
+            </div>
+            <div class="card__body">
+              <h3 class="card__title">Produto de exemplo</h3>
+              <div class="price"><span class="price__current">19,90&nbsp;€</span></div>
+              <span class="btn btn--small btn--full btn--secondary">Adicionar ao carrinho</span>
+            </div>
+          </article>
+        {%- endfor -%}
+      </div>
+      {%- if collection == blank -%}
+        <p class="text-muted" style="margin-top: 1.5rem; font-size: 0.85rem;">
+          No editor de tema, escolhe uma coleção para mostrar aqui os teus produtos.
+        </p>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Produtos em destaque",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Frase de topo",
+      "default": "Destaques"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Título",
+      "default": "Os mais procurados"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Texto"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Coleção"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "Número de produtos",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 8
+    },
+    {
+      "type": "checkbox",
+      "id": "show_link",
+      "label": "Mostrar ligação para a coleção",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Texto da ligação",
+      "default": "Ver tudo"
+    },
+    {
+      "type": "checkbox",
+      "id": "surface",
+      "label": "Fundo alternativo",
+      "default": false
+    }
+  ],
+  "presets": [
+    {
+      "name": "Produtos em destaque"
+    }
+  ]
+}
+{% endschema %}

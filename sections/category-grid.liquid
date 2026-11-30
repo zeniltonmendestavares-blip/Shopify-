@@ -1,0 +1,152 @@
+{%- if section.blocks.size > 0 -%}
+  <section class="section">
+    <div class="container">
+      <div class="section__header">
+        <div>
+          {%- if section.settings.eyebrow != blank -%}
+            <span class="eyebrow">{{ section.settings.eyebrow }}</span>
+          {%- endif -%}
+          <h2 class="section__title">{{ section.settings.heading }}</h2>
+          {%- if section.settings.text != blank -%}
+            <p class="section__subtitle">{{ section.settings.text }}</p>
+          {%- endif -%}
+        </div>
+        {%- if section.settings.link_label != blank -%}
+          <a class="link-arrow" href="{{ section.settings.link | default: routes.collections_url }}">
+            {{ section.settings.link_label }}
+            {% render 'icon', name: 'arrow-right' %}
+          </a>
+        {%- endif -%}
+      </div>
+
+      <div class="category-grid">
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign collection = block.settings.collection
+            assign custom_image = block.settings.image
+            assign title = block.settings.title
+            assign link = block.settings.link
+
+            if collection != blank
+              assign link = collection.url
+              if title == blank
+                assign title = collection.title
+              endif
+            endif
+
+            assign image = custom_image
+            if image == blank and collection != blank
+              assign image = collection.image
+              if image == blank and collection.products.first.featured_media
+                assign image = collection.products.first.featured_media.preview_image
+              endif
+            endif
+          -%}
+          <a
+            class="category-card{% if image != blank %} category-card--overlay{% endif %}"
+            href="{{ link | default: routes.all_products_collection_url }}"
+            {{ block.shopify_attributes }}
+          >
+            {%- if image != blank -%}
+              <span class="category-card__media">
+                <img
+                  src="{{ image | image_url: width: 600 }}"
+                  alt="{{ image.alt | default: title | escape }}"
+                  width="{{ image.width }}"
+                  height="{{ image.height }}"
+                  loading="lazy"
+                >
+              </span>
+            {%- else -%}
+              {{ 'collection-1' | placeholder_svg_tag: 'category-card__placeholder' }}
+            {%- endif -%}
+
+            <h3 class="category-card__title">{{ title | default: 'Categoria' }}</h3>
+            {%- if collection != blank -%}
+              <p class="category-card__count">{{ 'collections.general.products_count' | t: count: collection.products_count }}</p>
+            {%- endif -%}
+          </a>
+        {%- endfor -%}
+      </div>
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Grelha de categorias",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Frase de topo",
+      "default": "Categorias"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Título",
+      "default": "Encontra o que precisas"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Texto"
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Texto da ligação",
+      "default": "Ver todas as categorias"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Ligação"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Categoria",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Coleção"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Título personalizado",
+          "info": "Opcional. Sem título, usa o nome da coleção."
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Imagem personalizada",
+          "info": "Opcional. Sem imagem, usa a imagem da coleção ou do primeiro produto."
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Ligação personalizada",
+          "info": "Só é usada se não escolheres uma coleção."
+        }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [
+    {
+      "name": "Grelha de categorias",
+      "blocks": [
+        { "type": "category" },
+        { "type": "category" },
+        { "type": "category" },
+        { "type": "category" }
+      ]
+    }
+  ]
+}
+{% endschema %}
