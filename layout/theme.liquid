@@ -2,14 +2,139 @@
 <html lang="{{ request.locale.iso_code }}">
   <head>
     <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#ffffff">
-    <title>{{ page_title }}</title>
+    <meta name="theme-color" content="{{ settings.color_background }}">
+    <link rel="canonical" href="{{ canonical_url }}">
+
+    {%- if settings.favicon != blank -%}
+      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 64, height: 64 }}">
+    {%- endif -%}
+
+    {%- liquid
+      assign meta_title = page_title
+      if current_tags
+        assign tag_string = current_tags | join: ', '
+        assign meta_title = meta_title | append: ' – ' | append: tag_string
+      endif
+      unless page_title contains shop.name
+        assign meta_title = meta_title | append: ' – ' | append: shop.name
+      endunless
+
+      assign meta_description = page_description
+      if meta_description == blank
+        assign meta_description = shop.description
+      endif
+      if meta_description == blank
+        assign meta_description = 'Soluções práticas para o teu dia a dia. Produtos úteis e versáteis, escolhidos para simplificar a rotina.'
+      endif
+
+      assign share_image = page_image
+      if template.name == 'product' and product.featured_media
+        assign share_image = product.featured_media.preview_image
+      endif
+
+      assign body_font = settings.body_font
+      assign heading_font = settings.heading_font
+    -%}
+
+    <title>{{ meta_title }}</title>
+    <meta name="description" content="{{ meta_description | strip_html | escape }}">
+
+    <meta property="og:site_name" content="{{ shop.name | escape }}">
+    <meta property="og:title" content="{{ meta_title | escape }}">
+    <meta property="og:description" content="{{ meta_description | strip_html | escape }}">
+    <meta property="og:url" content="{{ canonical_url }}">
+    <meta property="og:type" content="{% if template.name == 'product' %}product{% else %}website{% endif %}">
+    <meta property="og:locale" content="{{ request.locale.iso_code }}">
+    {%- if share_image -%}
+      <meta property="og:image" content="https:{{ share_image | image_url: width: 1200 }}">
+      <meta property="og:image:width" content="1200">
+      <meta property="og:image:height" content="630">
+    {%- endif -%}
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ meta_title | escape }}">
+    <meta name="twitter:description" content="{{ meta_description | strip_html | escape }}">
+
+    {{ body_font | font_face: font_display: 'swap' }}
+    {{ body_font | font_modify: 'weight', 'bold' | font_face: font_display: 'swap' }}
+    {{ heading_font | font_face: font_display: 'swap' }}
+
+    {% style %}
+      :root {
+        --font-body-family: {{ body_font.family }}, {{ body_font.fallback_families }};
+        --font-body-weight: {{ body_font.weight }};
+        --font-heading-family: {{ heading_font.family }}, {{ heading_font.fallback_families }};
+        --font-heading-weight: {{ heading_font.weight }};
+
+        --color-background: {{ settings.color_background }};
+        --color-surface: {{ settings.color_surface }};
+        --color-text: {{ settings.color_text }};
+        --color-muted: {{ settings.color_muted }};
+        --color-border: {{ settings.color_border }};
+        --color-accent: {{ settings.color_accent }};
+        --color-accent-text: {{ settings.color_accent_text }};
+        --color-sale: {{ settings.color_sale }};
+
+        --page-width: {{ settings.page_width }}px;
+        --font-size-base: {{ settings.font_size_base }}px;
+        --radius: {{ settings.card_radius }}px;
+        --logo-width: {{ settings.logo_width }}px;
+      }
+    {% endstyle %}
+
+    {{ 'base.css' | asset_url | stylesheet_tag }}
+
+    <script>document.documentElement.classList.add('js');</script>
     {{ content_for_header }}
   </head>
-  <body>
-    <main id="MainContent" role="main">
+
+  <body class="template-{{ template.name | handle }}{% if template.suffix %} template-{{ template.suffix | handle }}{% endif %}">
+    <a class="skip-link" href="#MainContent">{{ 'general.accessibility.skip_to_content' | t }}</a>
+
+    {% section 'announcement-bar' %}
+    {% section 'header' %}
+
+    <main id="MainContent" class="main" tabindex="-1">
       {{ content_for_layout }}
     </main>
+
+    {% section 'footer' %}
+
+    <div class="toast" data-toast role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <script>
+      window.PRATIKO = {
+        routes: {
+          cart_add: '/cart/add.js',
+          cart_change: '/cart/change.js',
+          cart: '/cart.js',
+          cart_url: {{ routes.cart_url | json }}
+        },
+        strings: {
+          adding: {{ 'products.product.adding' | t | json }},
+          added: {{ 'products.product.added' | t | json }},
+          error: {{ 'products.product.error' | t | json }},
+          view_cart: {{ 'cart.general.view_cart' | t | json }}
+        }
+      };
+    </script>
+    <script src="{{ 'theme.js' | asset_url }}" defer="defer"></script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": {{ shop.name | json }},
+        "url": {{ shop.url | json }},
+        "description": {{ meta_description | strip_html | json }}
+        {%- if settings.logo != blank -%},
+        "logo": "https:{{ settings.logo | image_url: width: 400 }}"
+        {%- endif -%}
+        {%- if settings.support_email != blank -%},
+        "email": {{ settings.support_email | json }}
+        {%- endif -%}
+      }
+    </script>
   </body>
 </html>

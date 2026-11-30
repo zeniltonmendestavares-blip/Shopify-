@@ -1,0 +1,27 @@
+{%- liquid
+  assign price = product.price
+  assign compare_at_price = product.compare_at_price
+  assign price_varies = product.price_varies
+  if variant
+    assign price = variant.price
+    assign compare_at_price = variant.compare_at_price
+    assign price_varies = false
+  endif
+  assign on_sale = false
+  if compare_at_price > price
+    assign on_sale = true
+  endif
+-%}
+<div class="price{% if on_sale %} price--on-sale{% endif %}">
+  <span class="price__current">
+    {%- if price_varies -%}
+      {{ 'products.product.from' | t }} {{ product.price_min | money }}
+    {%- else -%}
+      {{ price | money }}
+    {%- endif -%}
+  </span>
+  {%- if on_sale -%}
+    <s class="price__compare">{{ compare_at_price | money }}</s>
+    <span class="badge badge--sale">{{ 'products.product.on_sale' | t }}</span>
+  {%- endif -%}
+</div>

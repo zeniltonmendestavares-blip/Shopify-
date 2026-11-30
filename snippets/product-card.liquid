@@ -1,0 +1,82 @@
+{%- liquid
+  assign card_product = product
+  assign card_image = card_product.featured_media.preview_image
+  assign second_image = blank
+  if card_product.media.size > 1
+    assign second_image = card_product.media[1].preview_image
+  endif
+  assign single_variant = false
+  if card_product.variants.size == 1
+    assign single_variant = true
+    assign card_variant = card_product.selected_or_first_available_variant
+  endif
+  assign on_sale = false
+  if card_product.compare_at_price > card_product.price
+    assign on_sale = true
+  endif
+-%}
+<article class="card">
+  <a class="card__media" href="{{ card_product.url }}" tabindex="-1" aria-hidden="true">
+    {%- if card_image -%}
+      <img
+        class="card__image"
+        src="{{ card_image | image_url: width: 600 }}"
+        srcset="{{ card_image | image_url: width: 300 }} 300w, {{ card_image | image_url: width: 450 }} 450w, {{ card_image | image_url: width: 600 }} 600w"
+        sizes="(min-width: 990px) 280px, 45vw"
+        alt="{{ card_image.alt | default: card_product.title | escape }}"
+        width="{{ card_image.width }}"
+        height="{{ card_image.height }}"
+        loading="lazy"
+      >
+      {%- if second_image -%}
+        <img
+          class="card__image card__image--hover"
+          src="{{ second_image | image_url: width: 600 }}"
+          alt=""
+          width="{{ second_image.width }}"
+          height="{{ second_image.height }}"
+          loading="lazy"
+        >
+      {%- endif -%}
+    {%- else -%}
+      {{ 'product-1' | placeholder_svg_tag: 'card__placeholder' }}
+    {%- endif -%}
+
+    <div class="card__badges">
+      {%- if on_sale -%}
+        <span class="badge badge--sale">{{ 'products.product.on_sale' | t }}</span>
+      {%- endif -%}
+      {%- unless card_product.available -%}
+        <span class="badge badge--muted">{{ 'products.product.sold_out' | t }}</span>
+      {%- endunless -%}
+    </div>
+  </a>
+
+  <div class="card__body">
+    {%- if card_product.vendor != blank -%}
+      <p class="card__vendor">{{ card_product.vendor }}</p>
+    {%- endif -%}
+    <h3 class="card__title">
+      <a href="{{ card_product.url }}">{{ card_product.title | escape }}</a>
+    </h3>
+    {% render 'price', product: card_product %}
+
+    {%- if single_variant and card_variant.available -%}
+      <form class="card__form" data-quick-add>
+        <input type="hidden" name="id" value="{{ card_variant.id }}">
+        <input type="hidden" name="quantity" value="1">
+        <button type="submit" class="btn btn--small btn--full" data-quick-add-button>
+          {{ 'products.product.add_to_cart' | t }}
+        </button>
+      </form>
+    {%- else -%}
+      <a class="btn btn--small btn--full btn--secondary" href="{{ card_product.url }}">
+        {%- if card_product.available -%}
+          {{ 'products.product.choose_options' | t }}
+        {%- else -%}
+          {{ 'products.product.sold_out' | t }}
+        {%- endif -%}
+      </a>
+    {%- endif -%}
+  </div>
+</article>

@@ -1,0 +1,35 @@
+{%- liquid
+  assign socials = 'instagram,facebook,tiktok,youtube,pinterest' | split: ','
+-%}
+{%- if settings.social_instagram_link != blank or settings.social_facebook_link != blank or settings.social_tiktok_link != blank or settings.social_youtube_link != blank or settings.social_pinterest_link != blank -%}
+  <ul class="social-list" aria-label="Redes sociais">
+    {%- for social in socials -%}
+      {%- liquid
+        case social
+          when 'instagram'
+            assign social_url = settings.social_instagram_link
+            assign social_label = 'Instagram'
+          when 'facebook'
+            assign social_url = settings.social_facebook_link
+            assign social_label = 'Facebook'
+          when 'tiktok'
+            assign social_url = settings.social_tiktok_link
+            assign social_label = 'TikTok'
+          when 'youtube'
+            assign social_url = settings.social_youtube_link
+            assign social_label = 'YouTube'
+          when 'pinterest'
+            assign social_url = settings.social_pinterest_link
+            assign social_label = 'Pinterest'
+        endcase
+      -%}
+      {%- if social_url != blank -%}
+        <li>
+          <a class="social-list__link" href="{{ social_url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ social_label }}">
+            {% render 'icon', name: social %}
+          </a>
+        </li>
+      {%- endif -%}
+    {%- endfor -%}
+  </ul>
+{%- endif -%}
