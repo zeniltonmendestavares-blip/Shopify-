@@ -1,0 +1,152 @@
+{%- liquid
+  assign menu = section.settings.menu
+  assign logo = settings.logo
+-%}
+<header class="header{% if section.settings.sticky %} header--sticky{% endif %}">
+  <div class="header__inner container">
+    <a class="header__logo" href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }}">
+      {%- if logo != blank -%}
+        <img
+          src="{{ logo | image_url: width: 400 }}"
+          alt="{{ shop.name | escape }}"
+          width="{{ logo.width }}"
+          height="{{ logo.height }}"
+          loading="eager"
+        >
+      {%- else -%}
+        <span class="header__brand">{{ shop.name }}</span>
+      {%- endif -%}
+    </a>
+
+    <nav class="header__nav" aria-label="Navegação principal">
+      <ul class="header__menu">
+        {%- for link in menu.links -%}
+          <li class="header__item">
+            <a
+              class="header__link{% if link.active %} is-active{% endif %}"
+              href="{{ link.url }}"
+              {% if link.links != blank %}aria-haspopup="true"{% endif %}
+            >
+              {{ link.title }}
+              {%- if link.links != blank -%}
+                {% render 'icon', name: 'chevron-down', class: 'icon--sm' %}
+              {%- endif -%}
+            </a>
+            {%- if link.links != blank -%}
+              <ul class="header__submenu">
+                {%- for child in link.links -%}
+                  <li><a href="{{ child.url }}">{{ child.title }}</a></li>
+                {%- endfor -%}
+              </ul>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </nav>
+
+    <div class="header__actions">
+      {%- if section.settings.show_search -%}
+        <details class="header__search">
+          <summary class="header__action" aria-label="{{ 'general.accessibility.search' | t }}">
+            {% render 'icon', name: 'search' %}
+          </summary>
+          <div class="header__search-panel">
+            <form class="search-inline" action="{{ routes.search_url }}" method="get" role="search">
+              <label class="visually-hidden" for="SearchHeader">{{ 'general.accessibility.search' | t }}</label>
+              <input
+                class="input"
+                id="SearchHeader"
+                type="search"
+                name="q"
+                placeholder="{{ 'search.general.placeholder' | t }}"
+                autocomplete="off"
+              >
+              <input type="hidden" name="options[prefix]" value="last">
+              <button type="submit" class="btn btn--small">{{ 'search.general.submit' | t }}</button>
+            </form>
+          </div>
+        </details>
+      {%- endif -%}
+
+      {%- if shop.customer_accounts_enabled -%}
+        <a class="header__action" href="{{ routes.account_url }}" aria-label="A minha conta">
+          {% render 'icon', name: 'user' %}
+        </a>
+      {%- endif -%}
+
+      <a class="header__action header__cart" href="{{ routes.cart_url }}" aria-label="{{ 'cart.general.title' | t }}">
+        {% render 'icon', name: 'cart' %}
+        <span class="cart-count{% if cart.item_count == 0 %} is-empty{% endif %}" data-cart-count>{{ cart.item_count }}</span>
+      </a>
+
+      <details class="menu-drawer">
+        <summary class="header__action" aria-label="{{ 'general.accessibility.menu' | t }}">
+          {% render 'icon', name: 'menu' %}
+        </summary>
+        <div class="menu-drawer__panel">
+          <nav aria-label="Navegação principal (telemóvel)">
+            <ul class="menu-drawer__list">
+              {%- for link in menu.links -%}
+                <li>
+                  <a class="menu-drawer__link" href="{{ link.url }}">
+                    {{ link.title }}
+                    {%- if link.links != blank -%}
+                      {% render 'icon', name: 'chevron-down' %}
+                    {%- endif -%}
+                  </a>
+                  {%- if link.links != blank -%}
+                    <ul class="menu-drawer__sub">
+                      {%- for child in link.links -%}
+                        <li><a href="{{ child.url }}">{{ child.title }}</a></li>
+                      {%- endfor -%}
+                    </ul>
+                  {%- endif -%}
+                </li>
+              {%- endfor -%}
+            </ul>
+          </nav>
+
+          <form class="search-inline" action="{{ routes.search_url }}" method="get" role="search" style="margin-top: 1rem;">
+            <label class="visually-hidden" for="SearchDrawer">{{ 'general.accessibility.search' | t }}</label>
+            <input
+              class="input"
+              id="SearchDrawer"
+              type="search"
+              name="q"
+              placeholder="{{ 'search.general.placeholder' | t }}"
+              autocomplete="off"
+            >
+            <input type="hidden" name="options[prefix]" value="last">
+            <button type="submit" class="btn btn--small">{{ 'search.general.submit' | t }}</button>
+          </form>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Cabeçalho",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu principal",
+      "default": "main-menu"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_search",
+      "label": "Mostrar pesquisa",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "sticky",
+      "label": "Cabeçalho fixo ao descer",
+      "default": true
+    }
+  ]
+}
+{% endschema %}
