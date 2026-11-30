@@ -1,0 +1,12 @@
+{
+  "sections": {
+    "main": {
+      "type": "hello-world",
+      "settings": {
+        "heading": "Bem-vindo à loja",
+        "text": "Este repositório está pronto para receber o tema da sua loja."
+      }
+    }
+  },
+  "order": ["main"]
+}
