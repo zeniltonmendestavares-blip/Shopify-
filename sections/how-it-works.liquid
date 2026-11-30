@@ -1,0 +1,86 @@
+{%- if section.blocks.size > 0 -%}
+  <section class="section">
+    <div class="container">
+      <div class="section__header">
+        <div>
+          {%- if section.settings.eyebrow != blank -%}
+            <span class="eyebrow">{{ section.settings.eyebrow }}</span>
+          {%- endif -%}
+          <h2 class="section__title">{{ section.settings.heading }}</h2>
+          {%- if section.settings.text != blank -%}
+            <p class="section__subtitle">{{ section.settings.text }}</p>
+          {%- endif -%}
+        </div>
+      </div>
+
+      <div class="steps">
+        {%- for block in section.blocks -%}
+          <div class="step" {{ block.shopify_attributes }}>
+            <span class="step__number">{{ forloop.index }}</span>
+            <h3 class="step__title">{{ block.settings.title }}</h3>
+            {%- if block.settings.text != blank -%}
+              <p class="step__text">{{ block.settings.text }}</p>
+            {%- endif -%}
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Como funciona",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Frase de topo",
+      "default": "Compra simples"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Título",
+      "default": "Como funciona"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Texto",
+      "default": "Três passos, sem complicações."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Passo",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Título",
+          "default": "Escolhe o produto"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Texto",
+          "default": "Vê a descrição, as características e as opções disponíveis."
+        }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [
+    {
+      "name": "Como funciona",
+      "blocks": [
+        { "type": "step" },
+        { "type": "step" },
+        { "type": "step" }
+      ]
+    }
+  ]
+}
+{% endschema %}

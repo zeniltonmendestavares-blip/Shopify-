@@ -1,0 +1,101 @@
+{%- liquid
+  assign image = section.settings.image
+  assign alignment = section.settings.alignment
+-%}
+<section class="section{% if section.settings.surface %} section--surface{% endif %}">
+  <div class="container">
+    <div class="rich-text{% if alignment == 'center' %} rich-text--center{% endif %}">
+      {%- if image != blank -%}
+        <div class="rich-text__image">
+          <img
+            src="{{ image | image_url: width: 1600 }}"
+            srcset="{{ image | image_url: width: 800 }} 800w, {{ image | image_url: width: 1200 }} 1200w, {{ image | image_url: width: 1600 }} 1600w"
+            sizes="(min-width: 1240px) 1100px, 100vw"
+            alt="{{ image.alt | default: section.settings.heading | escape }}"
+            width="{{ image.width }}"
+            height="{{ image.height }}"
+            loading="lazy"
+          >
+        </div>
+      {%- endif -%}
+
+      {%- if section.settings.eyebrow != blank -%}
+        <span class="eyebrow">{{ section.settings.eyebrow }}</span>
+      {%- endif -%}
+      {%- if section.settings.heading != blank -%}
+        <h2>{{ section.settings.heading }}</h2>
+      {%- endif -%}
+      {%- if section.settings.text != blank -%}
+        <div class="page-content">{{ section.settings.text }}</div>
+      {%- endif -%}
+      {%- if section.settings.button_label != blank -%}
+        <p style="margin-top: 1.5rem;">
+          <a class="btn" href="{{ section.settings.button_link | default: routes.all_products_collection_url }}">
+            {{ section.settings.button_label }}
+          </a>
+        </p>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Texto com imagem",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Frase de topo"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Título",
+      "default": "Soluções práticas, escolhidas a pensar no dia a dia"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Texto",
+      "default": "<p>Na PRÁTIKO escolhemos produtos úteis e versáteis, com informação clara sobre o que fazem e para quem servem. Sem promessas exageradas: apenas aquilo que precisas de saber para decidir bem.</p>"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Imagem"
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Alinhamento",
+      "options": [
+        { "value": "left", "label": "Esquerda" },
+        { "value": "center", "label": "Centro" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Texto do botão"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Ligação do botão"
+    },
+    {
+      "type": "checkbox",
+      "id": "surface",
+      "label": "Fundo alternativo",
+      "default": false
+    }
+  ],
+  "presets": [
+    {
+      "name": "Texto com imagem"
+    }
+  ]
+}
+{% endschema %}
