@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "main-cart": {
+      "type": "main-cart",
+      "settings": {
+        "shipping_notice": "O custo de envio é calculado no checkout, depois de indicares o endereço."
+      }
+    }
+  },
+  "order": ["main-cart"]
+}

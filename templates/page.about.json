@@ -1,0 +1,37 @@
+{
+  "sections": {
+    "main": { "type": "main-page", "settings": {} },
+    "benefits": {
+      "type": "benefits-bar",
+      "blocks": {
+        "benefit-1": {
+          "type": "benefit",
+          "settings": {
+            "icon": "shield",
+            "title": "Informação clara",
+            "text": "Cada produto tem descrição, características e condições de envio visíveis."
+          }
+        },
+        "benefit-2": {
+          "type": "benefit",
+          "settings": {
+            "icon": "returns",
+            "title": "Sem compromisso",
+            "text": "Devolução até 14 dias após a receção."
+          }
+        },
+        "benefit-3": {
+          "type": "benefit",
+          "settings": {
+            "icon": "support",
+            "title": "Apoio real",
+            "text": "Respondemos a dúvidas por email, em 1 a 2 dias úteis."
+          }
+        }
+      },
+      "block_order": ["benefit-1", "benefit-2", "benefit-3"],
+      "settings": {}
+    }
+  },
+  "order": ["main", "benefits"]
+}

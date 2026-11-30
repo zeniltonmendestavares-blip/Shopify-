@@ -1,12 +1,102 @@
 {
   "sections": {
-    "main": {
-      "type": "hello-world",
-      "settings": {
-        "heading": "Bem-vindo à loja",
-        "text": "Este repositório está pronto para receber o tema da sua loja."
-      }
+    "hero": {
+      "type": "hero",
+      "blocks": {
+        "highlight-1": {
+          "type": "highlight",
+          "settings": { "icon": "truck", "text": "Envio para todo o país" }
+        },
+        "highlight-2": {
+          "type": "highlight",
+          "settings": { "icon": "returns", "text": "Devolução até 14 dias" }
+        },
+        "highlight-3": {
+          "type": "highlight",
+          "settings": { "icon": "support", "text": "Apoio por email" }
+        }
+      },
+      "block_order": ["highlight-1", "highlight-2", "highlight-3"],
+      "settings": {}
+    },
+    "categories": {
+      "type": "category-grid",
+      "blocks": {
+        "category-1": { "type": "category", "settings": {} },
+        "category-2": { "type": "category", "settings": {} },
+        "category-3": { "type": "category", "settings": {} },
+        "category-4": { "type": "category", "settings": {} }
+      },
+      "block_order": ["category-1", "category-2", "category-3", "category-4"],
+      "settings": {}
+    },
+    "featured": {
+      "type": "featured-collection",
+      "settings": { "heading": "Os mais procurados", "products_to_show": 8 }
+    },
+    "benefits": {
+      "type": "benefits-bar",
+      "blocks": {
+        "benefit-1": {
+          "type": "benefit",
+          "settings": {
+            "icon": "truck",
+            "title": "Envio para todo o país",
+            "text": "Custo calculado no checkout, sem surpresas."
+          }
+        },
+        "benefit-2": {
+          "type": "benefit",
+          "settings": {
+            "icon": "returns",
+            "title": "Devolução simples",
+            "text": "Até 14 dias após a receção da encomenda."
+          }
+        },
+        "benefit-3": {
+          "type": "benefit",
+          "settings": {
+            "icon": "support",
+            "title": "Apoio próximo",
+            "text": "Dúvidas respondidas por email, em 1 a 2 dias úteis."
+          }
+        }
+      },
+      "block_order": ["benefit-1", "benefit-2", "benefit-3"],
+      "settings": {}
+    },
+    "steps": {
+      "type": "how-it-works",
+      "blocks": {
+        "step-1": {
+          "type": "step",
+          "settings": {
+            "title": "Escolhe o produto",
+            "text": "Vê a descrição, as características e as opções disponíveis."
+          }
+        },
+        "step-2": {
+          "type": "step",
+          "settings": {
+            "title": "Confirma a compra",
+            "text": "Indica a quantidade e adiciona ao carrinho. O envio é calculado no checkout."
+          }
+        },
+        "step-3": {
+          "type": "step",
+          "settings": {
+            "title": "Recebe em casa",
+            "text": "Acompanha a encomenda e, se precisares, fala connosco por email."
+          }
+        }
+      },
+      "block_order": ["step-1", "step-2", "step-3"],
+      "settings": {}
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {}
     }
   },
-  "order": ["main"]
+  "order": ["hero", "categories", "featured", "benefits", "steps", "newsletter"]
 }
