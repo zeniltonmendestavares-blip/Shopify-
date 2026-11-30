@@ -1,0 +1,79 @@
+{
+  "general": {
+    "accessibility": {
+      "skip_to_content": "Saltar para o conteúdo",
+      "close": "Fechar",
+      "menu": "Menu",
+      "search": "Pesquisar",
+      "previous": "Anterior",
+      "next": "Seguinte",
+      "pagination": "Paginação"
+    },
+    "continue_shopping": "Continuar a comprar",
+    "loading": "A carregar…",
+    "home": "Início",
+    "close": "Fechar"
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Adicionar ao carrinho",
+      "adding": "A adicionar…",
+      "added": "Produto adicionado ao carrinho",
+      "sold_out": "Esgotado",
+      "unavailable": "Indisponível",
+      "quantity": "Quantidade",
+      "on_sale": "Promoção",
+      "from": "Desde",
+      "choose_options": "Escolher opções",
+      "error": "Não foi possível adicionar ao carrinho. Tenta novamente.",
+      "in_stock": "Disponível",
+      "features": "Características"
+    }
+  },
+  "collections": {
+    "general": {
+      "empty": "Ainda não há produtos nesta coleção.",
+      "all_products": "Ver todos os produtos",
+      "products_count": "{{ count }} produtos"
+    },
+    "sorting": {
+      "title": "Ordenar por",
+      "button": "Aplicar"
+    },
+    "filter_by": "Categoria"
+  },
+  "cart": {
+    "general": {
+      "title": "Carrinho",
+      "empty": "O teu carrinho está vazio.",
+      "empty_hint": "Explora os produtos e adiciona o que precisares.",
+      "subtotal": "Subtotal",
+      "checkout": "Finalizar compra",
+      "remove": "Remover",
+      "update": "Atualizar",
+      "view_cart": "Ver carrinho",
+      "shipping_note": "O custo de envio é calculado no checkout, depois de indicares o endereço.",
+      "taxes_note": "Preços com IVA incluído."
+    }
+  },
+  "search": {
+    "general": {
+      "title": "Pesquisar",
+      "placeholder": "O que procuras?",
+      "submit": "Pesquisar",
+      "results_with_count": "{{ count }} resultados para «{{ terms }}»",
+      "no_results": "Não encontrámos resultados para «{{ terms }}».",
+      "no_results_hint": "Tenta outra palavra ou explora as categorias."
+    }
+  },
+  "newsletter": {
+    "success": "Obrigado! A tua subscrição foi registada.",
+    "error": "Não foi possível concluir a subscrição. Tenta novamente."
+  },
+  "contact": {
+    "form": {
+      "success": "Mensagem enviada. Respondemos o mais breve possível.",
+      "error": "Verifica os campos assinalados e tenta novamente."
+    }
+  }
+}
